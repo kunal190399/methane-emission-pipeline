@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "methane-emission-pipeline"
+version = "0.1.0"
+description = "End-to-end data pipeline for Lidar-based methane source localisation"
+authors = [{name = "Kunal Kamble", email = "kunal190399@github.com"}]
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.7",
+    "plotly>=5.15",
+    "pyyaml>=6.0",
+    "pyarrow>=12.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "black", "ruff", "jupyter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+
+[tool.black]
+line-length = 95
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 95
+select = ["E", "F", "W", "I"]
